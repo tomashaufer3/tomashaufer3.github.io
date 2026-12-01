@@ -47,6 +47,9 @@ assets/fonts/       Self-hosted EB Garamond (+ OFL.txt)
 assets/img/         Favicon, portrait, Charles University and CERGE-EI logos
 assets/img/CUcoat/  Vendor logo source art — gitignored, not served
 assets/img/photo/   Original photographs — gitignored, not served
+files/papers/       The Legions paper and its Online Appendix. The two file names are
+                    fixed: every cross-reference between the two PDFs is a link to
+                    these addresses, so a new version replaces the file
 files/theses/       Laffer curve BA thesis
 files/term-papers/  Written in Time, referee performance
 files/articles/     The two Moody's commentaries
