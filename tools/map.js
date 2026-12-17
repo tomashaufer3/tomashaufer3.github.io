@@ -21,8 +21,6 @@
                map itself, in the order of their outlines. */
             var places = Array.prototype.slice.call(map.querySelectorAll('.pm-places circle'));
             var circles = places;
-            var cityLabels = map.querySelector('.pm-labels');
-            var LABEL0 = +cityLabels.getAttribute('font-size');
             var shares = map.querySelector('.pm-shares');
             var dists = Array.prototype.slice.call(shares.querySelectorAll('path'));
             var DD = JSON.parse(map.getAttribute('data-districts'));
@@ -92,8 +90,6 @@
                   drawnW = vb[2];
                   var r = (R0 / Math.sqrt(home[2] / vb[2])).toFixed(2);
                   for (var i = 0; i < circles.length; i++) circles[i].setAttribute('r', r);
-                  /* the city names keep their size on screen */
-                  cityLabels.setAttribute('font-size', (LABEL0 * vb[2] / home[2]).toFixed(2));
                 }
                 if (cur !== null) mark(cur);
               });

@@ -86,11 +86,6 @@ CORE_MIN = 50
 #: a place with fewer inhabitants is drawn faded in the Legionnaires view: there one or two
 #: men make a rate as high as a real hotspot's (the author, 17 Dec 2026: "Fade small places")
 SMALL_POP = 300
-#: the cities named on the map, for orientation (the author, 17 Dec 2026: "Five city labels"):
-#: settlement id -> (label, which side of the point the label sits on)
-CITIES = {"praha:1": ("Praha", "end"), "brno:1": ("Brno", "start"), "plzen:1": ("Plzeň", "end"),
-          "moravska-ostrava:1": ("Ostrava", "end"), "olomouc:1": ("Olomouc", "start")}
-LABEL_SIZE = 17                  # map units at the full view; the script keeps it constant on screen
 SOCIALIST = ("pol_soc_dem", "pol_dtj", "pol_odbory", "pol_anarchist")      # coup_cohort.SOCIALIST
 NATIONAL = ("pol_sokol", "pol_nar_soc", "pol_nar_dem")
 #: words kept in lower case inside a place name ("Babice u Rosic", "Nové Město pod Smrkem")
@@ -341,12 +336,6 @@ def main() -> None:
 
     circles = "".join(f'<circle cx="{r.x:.1f}" cy="{r.y:.1f}" r="{DOT:.2f}"'
                       + (f' class="{r.cls}"' if r.cls else "") + "/>" for r in p.itertuples())
-    found = [k for k in CITIES if k in p.index]
-    if len(found) != len(CITIES):
-        raise SystemExit(f"cities without a point: {sorted(set(CITIES) - set(found))}")
-    labels_svg = "".join(
-        f'<text x="{p.at[k, "x"] + (-4 if a == "end" else 4):.1f}" y="{p.at[k, "y"] - 3:.1f}" '
-        f'text-anchor="{a}">{name}</text>' for k, (name, a) in CITIES.items())
     shares = "".join(f'<path class="{c}" data-id="{k}" d="{shapes[k]}"/>' for k, c in zip(dids, dcls))
 
     # hover data, by circle index: name, okres, pop, Czech %, theatre year (0 = recorded,
@@ -381,7 +370,6 @@ def main() -> None:
                    role="img" aria-label="{labels[0]}">{style}
                 <g class="pm-shares" fill="none" stroke="#d8d4ca" stroke-width="0.3">{shares}</g><path class="pm-frame" d="{frame}" fill="none" stroke="#6b6b6b" stroke-width="0.6"/>
                 <g class="pm-places" fill="#d4d1c8">{circles}</g>
-                <g class="pm-labels" font-size="{LABEL_SIZE}" aria-hidden="true">{labels_svg}</g>
                 <circle class="pm-hl off" r="0"/></svg>
               <div class="map-zoom" hidden><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">&minus;</button><button type="button" data-z="reset" aria-label="Reset the view">&#8634;</button></div>
               <p class="map-hint" aria-hidden="true"></p>

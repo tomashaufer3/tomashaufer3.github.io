@@ -1452,24 +1452,13 @@ p { margin: 0 0 var(--step); }
 .v4 .pm-shares path { fill: #e6e3dc; stroke: var(--paper); stroke-width: 0.6px; }
 .v4 .pm-shares path.on { stroke: var(--ink); stroke-width: 1.6px; }
 
-/* City names for orientation, over every view, with a halo of the page colour. */
-.pm-labels text {
-  fill: #3a3a3a;
-  stroke: var(--paper);
-  stroke-width: 0.24em;           /* in em, so the halo follows the font size on zoom */
-  paint-order: stroke;
-  stroke-linejoin: round;
-  font-family: inherit;
-  letter-spacing: 0.02em;
-  pointer-events: none;
-}
 .pm-hl { fill: none; stroke: var(--ink); stroke-width: 1.6px; pointer-events: none; }
 .pm-hl.off { display: none; }
 
 /* Zoom buttons over the map's top-right corner. */
 .map-zoom {
   position: absolute;
-  bottom: 0;              /* the empty corner south-east of Moravia, clear of the city labels */
+  bottom: 0;              /* the empty corner south-east of Moravia */
   right: 0;
   display: flex;
   flex-direction: column;
