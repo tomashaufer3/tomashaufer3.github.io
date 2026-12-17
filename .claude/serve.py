@@ -31,8 +31,16 @@ class DualStackServer(http.server.ThreadingHTTPServer):
         return super().server_bind()
 
 
+class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
+    # The preview must show the files as they are now: without this the browser
+    # keeps an old site.css after an edit and the page looks broken.
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "8000"))
-    with DualStackServer(("", port), http.server.SimpleHTTPRequestHandler) as httpd:
+    with DualStackServer(("", port), NoCacheHandler) as httpd:
         print(f"Serving {os.getcwd()} on http://localhost:{port}/", flush=True)
         httpd.serve_forever()
